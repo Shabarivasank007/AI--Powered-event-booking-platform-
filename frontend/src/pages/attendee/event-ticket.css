@@ -1,0 +1,41 @@
+.checkout.ticket-dialog { width: min(710px, calc(100vw - 2rem)); }
+.checkout-success .ticket-actions { justify-content: center; align-items: start; }
+.evento-ticket {
+  overflow: hidden;
+  border: 1px solid #a4cbd6;
+  border-radius: 15px;
+  background: var(--evento-cream);
+  color: var(--evento-ink);
+  text-align: left;
+  box-shadow: 0 7px 16px #173e5212;
+}
+.ticket-masthead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  padding: .72rem 1.1rem;
+  border-bottom: 3px solid var(--evento-orange);
+  background: linear-gradient(110deg, #075579, #0088af);
+  color: var(--evento-cream);
+}
+.ticket-masthead > strong { font: 900 2rem/1 var(--evento-display); letter-spacing: -.09em; }
+.ticket-masthead strong span { color: var(--evento-orange); }
+.ticket-masthead > span { font-size: .82rem; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; }
+.ticket-body { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); }
+.ticket-main, .ticket-stub { padding: 1.1rem; }
+.ticket-main h3 { font-family: var(--evento-display); font-size: clamp(1.25rem, 3vw, 1.85rem); letter-spacing: -.045em; line-height: 1.12; overflow-wrap: anywhere; }
+.ticket-main .ticket-details { margin-top: .85rem; }
+.ticket-details { display: grid; gap: .58rem; }
+.ticket-details dt { color: var(--evento-blue-dark); font-size: .7rem; font-weight: 750; text-transform: uppercase; letter-spacing: .04em; }
+.ticket-details dd { margin-top: .1rem; font-size: .9rem; font-weight: 650; overflow-wrap: anywhere; }
+.ticket-stub { border-left: 2px dashed #82bacb; background: #d7f5fc; }
+.ticket-stub .ticket-reference { font-size: 1.1rem; font-variant-numeric: tabular-nums; }
+.ticket-stub .booking-status { margin-top: .75rem; font-weight: 750; }
+.ticket-footer { padding: .65rem 1.1rem; border-top: 1px solid #a4cbd6; color: var(--evento-copy); font-size: .78rem; }
+.ticket-download { display: grid; justify-items: start; gap: .5rem; }
+@media (max-width: 460px) {
+  .ticket-body { grid-template-columns: minmax(0, 1fr); }
+  .ticket-stub { border-left: 0; border-top: 2px dashed #82bacb; }
+  .ticket-stub .ticket-details { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

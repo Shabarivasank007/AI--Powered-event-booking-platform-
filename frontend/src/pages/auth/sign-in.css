@@ -1,0 +1,119 @@
+.evento-signin {
+  display: grid;
+  grid-template-columns: minmax(0, 1.14fr) minmax(0, 1fr);
+  min-height: 100svh;
+  background: #fff8e9;
+  color: #102a40;
+}
+.evento-signin-art {
+  position: relative;
+  min-height: 100%;
+  overflow: hidden;
+  background: #a6e1fa;
+}
+.evento-signin-art img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 26% center;
+  animation: signin-art-settle 1s cubic-bezier(.2,.75,.35,1) both;
+}
+.evento-signin-content {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 1rem;
+  min-width: 0;
+  padding: 1.7rem clamp(1.5rem, 4.2vw, 4rem);
+}
+.evento-signin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .7rem;
+}
+.evento-signin-header a { text-decoration: none; }
+.evento-signin-brand {
+  font-family: "Arial Rounded MT Bold", "Arial Black", "Trebuchet MS", sans-serif;
+  font-size: 2.2rem;
+  line-height: 1;
+  font-weight: 900;
+  letter-spacing: -.095em;
+  color: #0b435d;
+}
+.evento-signin-brand span { color: #b7700d; }
+.evento-signin-back { color: #294d60; font-size: .9rem; font-weight: 650; }
+.evento-signin-back:hover { text-decoration: underline; text-underline-offset: .2em; }
+.evento-signin-panel { align-self: center; width: min(100%, 410px); margin-inline: auto; padding-block: clamp(1.5rem, 4vh, 3rem); animation: signin-panel-enter .55s ease-out both; }
+.evento-signin-panel h1 {
+  font-family: "Arial Rounded MT Bold", "Arial Black", "Trebuchet MS", sans-serif;
+  font-size: clamp(2.25rem, 4vw, 3.7rem);
+  font-weight: 900;
+  letter-spacing: -.065em;
+}
+.evento-signin-panel > p { margin-top: .7rem; color: #355264; }
+.evento-signin-form { display: grid; gap: 1rem; margin-top: 1.55rem; }
+.evento-signin-form input, .evento-signin-form select {
+  min-height: 46px;
+  padding: .68rem .82rem;
+  border: 1px solid #9eb7bd;
+  border-radius: 8px;
+  color: #102a40;
+  background: #fffefa;
+}
+.evento-password { display: grid; gap: .35rem; }
+.evento-password-field { position: relative; }
+.evento-password-field input { padding-right: 4.5rem; }
+.evento-password-field button.quiet { position: absolute; right: .25rem; top: 50%; translate: 0 -50%; padding: .42rem .65rem; color: #0b435d; font-size: .85rem; }
+.evento-signin-submit {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: .65rem;
+  min-height: 47px;
+  background: #0b435d;
+  border-radius: 8px;
+}
+.evento-signin-submit span { color: #ffc55d; }
+.evento-google-area { display: grid; gap: .7rem; margin-top: 1.25rem; }
+.evento-signin-divider { display: flex; align-items: center; gap: .85rem; color: #526b77; font-size: .85rem; }
+.evento-signin-divider::before, .evento-signin-divider::after { flex: 1; height: 1px; background: #cbd4cf; content: ""; }
+.evento-google {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: .65rem;
+  min-height: 46px;
+  border: 1px solid #abbec1;
+  border-radius: 8px;
+  background: #fffefa;
+  color: #153749;
+}
+.evento-google:disabled { opacity: .85; }
+.evento-google-mark {
+  font: 800 1.24rem Arial, sans-serif;
+  background: conic-gradient(#4285f4 0deg 100deg, #34a853 100deg 169deg, #fbbc05 169deg 226deg, #ea4335 226deg 310deg, #4285f4 310deg);
+  background-clip: text;
+  color: transparent;
+}
+.evento-google-note { text-align: center; color: #526b77; font-size: .8rem; }
+.evento-signin-panel .evento-signin-switch { margin-top: 1.15rem; text-align: center; font-size: .93rem; }
+.evento-signin-switch button.quiet { padding: .15rem .25rem; color: #0b435d; text-decoration: underline; text-underline-offset: .2em; }
+@keyframes signin-art-settle { from { scale: 1.055; } to { scale: 1; } }
+@keyframes signin-panel-enter {
+  from { opacity: 0; translate: 0 14px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@media (max-width: 700px) {
+  .evento-signin { grid-template-columns: minmax(0, 1fr); }
+  .evento-signin-art { min-height: clamp(160px, 34vw, 235px); }
+  .evento-signin-art img { object-position: center 33%; }
+  .evento-signin-content { padding: 1rem 1.25rem 2rem; gap: .3rem; }
+  .evento-signin-brand { font-size: 1.95rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .evento-signin-art img, .evento-signin-panel { animation: none; }
+}

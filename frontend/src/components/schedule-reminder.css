@@ -1,0 +1,26 @@
+.schedule-reminder {
+  padding: clamp(1rem, 2.5vw, 1.35rem);
+  border: 1px solid #94d6e4;
+  border-radius: 18px;
+  background: linear-gradient(125deg, #e6f9fc, #bcf0f8);
+  box-shadow: var(--evento-shadow);
+}
+.schedule-reminder .section-heading { align-items: center; }
+.schedule-title { display: flex; align-items: center; gap: .65rem; }
+.schedule-title > span { display: grid; place-items: center; width: 2.2rem; height: 2.2rem; border-radius: 10px; background: var(--evento-orange); font-size: 1.35rem; }
+.schedule-title h2 { font-size: clamp(1.25rem, 3vw, 1.7rem); }
+.schedule-reminder label { grid-template-columns: auto minmax(125px, 1fr); align-items: center; }
+.schedule-reminder select { padding: .4rem; }
+.schedule-day { display: grid; gap: .4rem; }
+.schedule-day h3 { color: var(--evento-blue-dark); font-size: .84rem; }
+.schedule-day ul { display: grid; gap: .3rem; margin: 0; padding: 0; list-style: none; }
+.schedule-day li {
+  display: grid; grid-template-columns: 5.7rem minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: .35rem .65rem;
+  padding: .55rem .75rem; border-radius: 8px; background: #fffefaad; overflow-wrap: anywhere;
+}
+.schedule-day li span { font-size: .85rem; color: var(--evento-copy); }
+.schedule-day li .schedule-time { font-weight: 750; color: var(--evento-blue-dark); }
+@media (max-width: 550px) {
+  .schedule-day li { grid-template-columns: 5.25rem minmax(0, 1fr); }
+  .schedule-day li span:last-child { grid-column: 2; }
+}

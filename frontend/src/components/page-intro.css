@@ -1,0 +1,81 @@
+.page-intro {
+  --intro-background: linear-gradient(118deg, #8be0f2, #c8f7f9);
+  --intro-heading: var(--evento-ink);
+  --intro-copy: var(--evento-copy);
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  min-height: 210px;
+  padding: clamp(1.4rem, 4vw, 3rem);
+  overflow: hidden;
+  border-radius: 22px;
+  background: var(--intro-background);
+  color: var(--intro-heading);
+  box-shadow: var(--evento-shadow);
+}
+.page-intro-organizer, .page-intro-directory {
+  --intro-background: var(--evento-blue-pale);
+  --intro-heading: var(--evento-ink);
+  --intro-copy: var(--evento-copy);
+  border: 1px solid var(--evento-border);
+}
+.page-intro-copy { position: relative; z-index: 1; max-width: 68%; }
+.page-intro h1 { font-size: clamp(2.15rem, 4.8vw, 3.65rem); }
+.page-intro p { margin-top: .65rem; color: var(--intro-copy); }
+.page-intro-actions { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: 1rem; }
+.page-intro-actions button { background: var(--evento-orange); color: var(--evento-ink); box-shadow: 0 3px 0 #ad69274d; }
+.page-intro-art {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 40%;
+  pointer-events: none;
+}
+.page-intro-art img {
+  position: absolute;
+  right: 8%;
+  bottom: -17%;
+  width: min(92%, 320px);
+  max-height: 117%;
+  object-fit: contain;
+  animation: intro-art-settle .75s cubic-bezier(.2,.7,.3,1) both;
+}
+.page-intro-booking .page-intro-art img, .page-intro-directory .page-intro-art img {
+  right: 12%;
+  bottom: -27%;
+  width: min(75%, 235px);
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: 24% center;
+  border-radius: 50%;
+  border: 4px solid #ffdc91;
+}
+.page-intro-orbit {
+  position: absolute;
+  inset: 17% 6% 13% 3%;
+  border: 2px dashed #ffcf78bb;
+  border-radius: 50%;
+  rotate: -13deg;
+}
+.page-intro-spark { position: absolute; top: 12%; right: 9%; color: var(--evento-orange); font-size: 2.15rem; line-height: 1; animation: intro-spark 1.35s ease-out both; }
+@keyframes intro-art-settle {
+  from { opacity: 0; translate: 14px 20px; rotate: 3deg; }
+  to { opacity: 1; translate: 0 0; rotate: 0deg; }
+}
+@keyframes intro-spark {
+  0%, 100% { scale: 1; }
+  40% { scale: 1.3; rotate: 15deg; }
+}
+@media (max-width: 620px) {
+  .page-intro { min-height: 168px; border-radius: 16px; }
+  .page-intro-copy { max-width: 75%; }
+  .page-intro p { font-size: .92rem; }
+  .page-intro-art { width: 33%; }
+  .page-intro-art img { bottom: 2%; right: 3%; }
+  .page-intro-booking .page-intro-art img, .page-intro-directory .page-intro-art img { right: -9%; bottom: 5%; width: 105%; }
+  .page-intro-orbit { inset: 10% 2% 17% -14%; }
+  .page-intro-spark { right: 13%; top: 15%; font-size: 1.6rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-intro-art img, .page-intro-spark { animation: none; }
+}
