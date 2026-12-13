@@ -41,7 +41,9 @@ For the e-ticket check, book an event and download the PDF from the confirmation
 
 ## Demo flow
 
-![Evento workflow showing how the organizer submits an event, the admin publishes it, and the attendee books and downloads a ticket. The organizer approves AI-drafted replies.](docs/images/evento-workflow.svg)
+The organizer submits an event for review. Once the admin publishes it, attendees can find and book it. Each row below shows what one role does.
+
+![Three Evento workflows. Organizer adds event details, submits for approval, and answers questions. Admin reviews submissions, publishes or requests changes, and monitors bookings. Attendee finds an event, reserves seats, and downloads an e-ticket.](docs/images/evento-workflow.svg)
 
 | Role | What they do |
 | --- | --- |

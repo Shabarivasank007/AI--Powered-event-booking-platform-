@@ -1,78 +1,56 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 404" role="img" aria-labelledby="title description" font-family="system-ui, Segoe UI, sans-serif">
-  <title id="title">The Evento workflow</title>
-  <desc id="description">An organizer submits an event. An admin approves it or sends it back for revision. Once published, an attendee can find it with AI search, reserve a seat, and download an e-ticket. Attendee questions can be grouped and drafted by AI, with organizer approval before replies are sent.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 474" role="img" aria-labelledby="title description" font-family="system-ui, Segoe UI, sans-serif">
+  <title id="title">How Evento works for each role</title>
+  <desc id="description">Organizer: add event details, send them for approval, and review AI-drafted replies. Admin: check submissions, publish or request changes, and track bookings and accounts. Attendee: browse or use AI search, reserve seats and confirm the booking, then download an e-ticket and see reminders.</desc>
   <defs>
-    <linearGradient id="sky" x2="1" y2="1">
-      <stop stop-color="#073650"/>
-      <stop offset="1" stop-color="#006d89"/>
-    </linearGradient>
-    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
-      <circle cx="2" cy="2" r="1.2" fill="#aff0ff" opacity=".15"/>
-    </pattern>
-    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-      <path d="M0 0 10 5 0 10Z" fill="#9be5f3"/>
-    </marker>
-    <marker id="amber-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-      <path d="M0 0 10 5 0 10Z" fill="#ffcc72"/>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#006784"/>
     </marker>
   </defs>
-  <rect width="960" height="404" rx="24" fill="url(#sky)"/>
-  <rect width="960" height="404" rx="24" fill="url(#dots)"/>
-  <path d="M42 83H918" stroke="#8bdeee" opacity=".30"/>
-  <text x="42" y="60" fill="#fff8e9" font-size="34" font-weight="750">How Evento works<tspan fill="#ffcc72">.</tspan></text>
-
-  <g fill="none" stroke="#9be5f3" stroke-width="2.5" marker-end="url(#arrow)">
-    <path d="M137 179H237"/>
-    <path d="M323 179H448"/>
-    <path d="M520 179H643"/>
-    <path d="M714 179H823"/>
+  <rect width="960" height="474" rx="22" fill="#fff7e6"/>
+  <path d="M22 0H938Q960 0 960 22V108H0V22Q0 0 22 0Z" fill="#005774"/>
+  <path d="M0 108H960" stroke="#ffbf53" stroke-width="5"/>
+  <text x="32" y="47" fill="#fff7e6" font-size="32" font-weight="750">How Evento works</text>
+  <text x="32" y="82" fill="#dcf6fc" font-size="20">Organizer submits <tspan fill="#ffcf78">→</tspan> Admin approves <tspan fill="#ffcf78">→</tspan> Attendee books</text>
+  <g transform="translate(0 138)">
+    <rect x="24" width="912" height="90" rx="14" fill="#e6f6fa" stroke="#b6dce7"/>
+    <rect x="37" y="15" width="162" height="60" rx="11" fill="#006584"/>
+    <text x="49" y="41" font-size="22" font-weight="750" fill="#fff7e6">Organizer</text>
+    <text x="49" y="62" font-size="13" fill="#e5f8fc">Creates the event</text>
+    <text x="225" y="38" fill="#14334b" font-weight="700" font-size="18">Add event details</text>
+    <text x="225" y="62" fill="#244a60" font-size="13.5">Date, venue, price &amp; seats</text>
+    <path d="M417 45h24" stroke="#006784" stroke-width="2.1" marker-end="url(#arrow)"/>
+    <text x="459" y="38" fill="#14334b" font-weight="700" font-size="18">Send for approval</text>
+    <text x="459" y="62" fill="#244a60" font-size="13.5">Edit if admin asks</text>
+    <path d="M651 45h24" stroke="#006784" stroke-width="2.1" marker-end="url(#arrow)"/>
+    <text x="693" y="38" fill="#14334b" font-weight="700" font-size="18">Answer questions</text>
+    <text x="693" y="62" fill="#244a60" font-size="13.5">Review and send AI drafts</text>
   </g>
-  <path d="M280 133V111Q280 100 269 100H114Q103 100 103 111V143" fill="none" stroke="#ffcc72" stroke-width="2.3" marker-end="url(#amber-arrow)"/>
-  <path d="M484 285V314" fill="none" stroke="#9be5f3" stroke-width="2" stroke-dasharray="4 5" marker-end="url(#arrow)"/>
-  <g text-anchor="middle" font-size="15" font-weight="700" fill="#ffdc99">
-    <text x="191" y="124">Request changes</text>
-    <text x="383" y="165">Publish</text>
+  <g transform="translate(0 246)">
+    <rect x="24" width="912" height="90" rx="14" fill="#fffdfa" stroke="#b6dce7"/>
+    <rect x="37" y="15" width="162" height="60" rx="11" fill="#ffcd73"/>
+    <text x="49" y="41" font-size="22" font-weight="750" fill="#18394d">Admin</text>
+    <text x="49" y="62" font-size="13" fill="#18394d">Reviews the event</text>
+    <text x="225" y="38" fill="#14334b" font-weight="700" font-size="18">Check submissions</text>
+    <text x="225" y="62" fill="#244a60" font-size="13.5">Review event details</text>
+    <path d="M417 45h24" stroke="#006784" stroke-width="2.1" marker-end="url(#arrow)"/>
+    <text x="459" y="38" fill="#14334b" font-weight="700" font-size="18">Publish or send back</text>
+    <text x="459" y="62" fill="#244a60" font-size="13.5">Published events go live</text>
+    <path d="M651 45h24" stroke="#006784" stroke-width="2.1" marker-end="url(#arrow)"/>
+    <text x="693" y="38" fill="#14334b" font-weight="700" font-size="18">Track activity</text>
+    <text x="693" y="62" fill="#244a60" font-size="13.5">View bookings and accounts</text>
   </g>
-
-  <g fill="#d8f6fc">
-    <circle cx="103" cy="179" r="34"/>
-    <circle cx="484" cy="179" r="34"/>
-    <circle cx="679" cy="179" r="34"/>
-  </g>
-  <path d="M280 137 322 179 280 221 238 179Z" fill="#ffcc72"/>
-  <circle cx="860" cy="179" r="35" fill="#ffcc72"/>
-  <g fill="none" stroke="#123b52" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
-    <path d="M92 168h22v24H92zM97 165h12v7H97zM97 179h12m-12 6h9"/>
-    <path d="m270 179 7 7 13-14"/>
-    <circle cx="480" cy="175" r="9"/><path d="m487 182 9 9"/>
-    <circle cx="679" cy="179" r="13"/><path d="M679 171v8l5 3"/>
-    <path d="M845 170h30v6a3 3 0 0 0 0 6v6h-30v-6a3 3 0 0 0 0-6zm20 2v3m0 3v3m0 3v2"/>
-  </g>
-  <g text-anchor="middle" fill="#fff8e9" font-size="19" font-weight="700">
-    <text x="103" y="252">Submit event</text>
-    <text x="280" y="252">Approve event?</text>
-    <text x="484" y="252">Find an event</text>
-    <text x="679" y="252">Hold &amp; confirm</text>
-    <text x="860" y="252">Get e-ticket</text>
-  </g>
-  <g text-anchor="middle" fill="#b7ebf4" font-size="15">
-    <text x="103" y="277">Organizer</text>
-    <text x="280" y="277">Admin</text>
-    <text x="484" y="277">Attendee · AI search</text>
-    <text x="679" y="277">Two-minute hold</text>
-    <text x="860" y="277">Download PDF</text>
-  </g>
-
-  <rect x="42" y="315" width="876" height="54" rx="14" fill="#073b53" stroke="#67aec0"/>
-  <g text-anchor="middle" fill="#fff8e9" font-size="16" font-weight="650">
-    <text x="142" y="347">Attendee asks</text>
-    <text x="351" y="347">AI groups questions</text>
-    <text x="575" y="347">AI splits organizer reply</text>
-    <text x="811" y="347">Organizer approves</text>
-  </g>
-  <g fill="none" stroke="#ffcc72" stroke-width="2" marker-end="url(#amber-arrow)">
-    <path d="M207 342h54"/>
-    <path d="M435 342h39"/>
-    <path d="M679 342h47"/>
+  <g transform="translate(0 354)">
+    <rect x="24" width="912" height="90" rx="14" fill="#e6f6fa" stroke="#b6dce7"/>
+    <rect x="37" y="15" width="162" height="60" rx="11" fill="#006584"/>
+    <text x="49" y="41" font-size="22" font-weight="750" fill="#fff7e6">Attendee</text>
+    <text x="49" y="62" font-size="13" fill="#e5f8fc">Finds and books</text>
+    <text x="225" y="38" fill="#14334b" font-weight="700" font-size="18">Find an event</text>
+    <text x="225" y="62" fill="#244a60" font-size="13.5">Browse or ask AI</text>
+    <path d="M417 45h24" stroke="#006784" stroke-width="2.1" marker-end="url(#arrow)"/>
+    <text x="459" y="38" fill="#14334b" font-weight="700" font-size="18">Reserve &amp; confirm</text>
+    <text x="459" y="62" fill="#244a60" font-size="13.5">Seats held for 2 minutes</text>
+    <path d="M651 45h24" stroke="#006784" stroke-width="2.1" marker-end="url(#arrow)"/>
+    <text x="693" y="38" fill="#14334b" font-weight="700" font-size="18">Get the e-ticket</text>
+    <text x="693" y="62" fill="#244a60" font-size="13.5">Download PDF and see reminders</text>
   </g>
 </svg>
