@@ -22,14 +22,31 @@ function isSignInPage() {
   return window.location.hash === '#sign-in';
 }
 
+function LoadingIndicator({ pending }) {
+  return <div className="evento-loading-status" role="status">
+    {pending > 0 && <div className="evento-loading-pill">
+      <span className="evento-loading-dot" aria-hidden="true" />
+      Loading…
+    </div>}
+  </div>;
+}
+
 export default function App() {
   const [session, setSession] = useState(readSession);
   const [page, setPage] = useState('events');
   const [showSignIn, setShowSignIn] = useState(isSignInPage);
   const [backgroundPaused, setBackgroundPaused] = useState(false);
+  const [pending, setPending] = useState(0);
   const admin = session?.user.role === 'admin';
   const explore = !admin && page === 'events';
-  const request = React.useCallback((path, options = {}) => api(path, { ...options, token: session?.token }), [session?.token]);
+  const request = React.useCallback(async (path, options = {}) => {
+    setPending(count => count + 1);
+    try {
+      return await api(path, { ...options, token: session?.token });
+    } finally {
+      setPending(count => count - 1);
+    }
+  }, [session?.token]);
   React.useEffect(() => {
     function syncPublicPage() {
       const signInPage = isSignInPage();
@@ -57,9 +74,13 @@ export default function App() {
     requestAnimationFrame(() => window.scrollTo({ top: 0, behavior: 'instant' }));
   }
 
-  if (!session) return showSignIn ? <SignInPage onAuthenticated={save} /> : <EventoHome />;
+  if (!session) return <>
+    <LoadingIndicator pending={pending} />
+    {showSignIn ? <SignInPage request={request} onAuthenticated={save} /> : <EventoHome />}
+  </>;
 
   return <>
+    <LoadingIndicator pending={pending} />
     {explore && <ExploreBackdrop paused={backgroundPaused} />}
     <header className={'topbar' + (explore ? ' explore-topbar' : '')}>
       <a className="wordmark" href="#" aria-label="Evento home" onClick={() => setPage('events')}>evento<span>.</span></a>

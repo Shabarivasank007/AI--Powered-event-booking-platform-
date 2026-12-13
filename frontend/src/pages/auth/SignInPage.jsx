@@ -1,9 +1,8 @@
 import React, { useState } from 'react';
-import { api } from '../../api/client.js';
 import artwork from '../../../login_pic.png';
 import './sign-in.css';
 
-export default function SignInPage({ onAuthenticated }) {
+export default function SignInPage({ request, onAuthenticated }) {
   const [register, setRegister] = useState(false);
   const [role, setRole] = useState('attendee');
   const [visiblePassword, setVisiblePassword] = useState(false);
@@ -16,7 +15,7 @@ export default function SignInPage({ onAuthenticated }) {
     setBusy(true);
     setError('');
     try {
-      onAuthenticated(await api('/auth/' + (register ? 'register' : 'login'), { method: 'POST', body }));
+      onAuthenticated(await request('/auth/' + (register ? 'register' : 'login'), { method: 'POST', body }));
     } catch (failure) {
       setError(failure.message);
     } finally {
