@@ -4,7 +4,7 @@
 
 **Evento is a ticket booking app for attendees, organizers, and admins.** Attendees can describe the event they want in plain language. Organizers can turn one response into individual, reviewed answers for several attendees.
 
-**[Explore the AI features](#what-makes-evento-different)** · **[Follow the demo](#demo-flow)** · **[See test coverage](#testing-and-verification)** · **[Run locally](#local-setup)**
+**[Explore the AI features](#what-makes-evento-different)** · **[Follow the demo](#demo-flow)** · **[See the app](#screenshots)** · **[See test coverage](#testing-and-verification)** · **[Run locally](#local-setup)**
 
 ## What makes Evento different
 
@@ -36,18 +36,24 @@ The organizer submits an event for review. Once the admin publishes it, attendee
 
 If a hold expires or the attendee leaves checkout, the seats become available again. The payment step simulates confirmation without charging the attendee.
 
+## Screenshots
+
+| Home page | Email sign-in |
+| --- | --- |
+| ![Evento home screen with the Explore events button](docs/images/evento-home.jpg) | ![Evento sign-in screen with empty email and password fields](docs/images/evento-sign-in.jpg) |
+
 ## Testing and verification
 
 ![Evento test inventory. Thirteen booking tests, one HTTP API test, one MySQL integration test, and ten AI service tests.](docs/images/evento-tests.svg)
 
-**Last local run: 24 passed · 1 skipped.** The complete local suite contains 25 automated tests. The skipped MySQL test requires a disposable test database. The GitHub branch currently contains the initial booking tests, and the expanded suites below refer to the development checkout.
+**25 automated tests passed**, including the booking flow against an isolated MySQL database. See the [test report](docs/test-report.md) for the commands and remaining manual checks.
 
 | Test file | What it covers |
 | --- | --- |
 | [Booking logic](backend/tests/bookings.test.js) | 13 tests for seat capacity, checkout holds, locked prices, confirmation retries, and cancellation. |
-| `backend/tests/api.test.js` | 1 test covering registration, login, role permissions, admin directories, and AI search errors. |
-| `backend/tests/mysql.test.js` | 1 test covering event approval, competing reservations for the last seat, hold expiry, booking privacy, search, and organizer replies. |
-| `ai-service/tests/test_ai.py` | 10 tests for search filters, input limits, grouping, mapping drafts to questions, and FAQ citations. The model responses are mocked. |
+| [HTTP API](backend/tests/api.test.js) | 1 test covering registration, login, role permissions, admin directories, event search dates, and AI search errors. |
+| [MySQL integration](backend/tests/mysql.test.js) | 1 test covering event approval, competing reservations for the last seat, hold expiry, booking privacy, search, and organizer replies. |
+| [AI service](ai-service/tests/test_ai.py) | 10 tests for search filters, input limits, grouping, mapping drafts to questions, and FAQ citations. The model responses are mocked. |
 
 From the repository root, run `npm --prefix backend test` for the backend tests. From `ai-service/`, activate its virtual environment and run `python -m unittest discover -s tests -v`. These commands can run without a Gemini key. Run `npm --prefix frontend run build` from the root to check the frontend build.
 
@@ -56,7 +62,7 @@ For the MySQL integration test, use a fresh disposable `event_booking_test` data
 <details>
 <summary><strong>TDD example and e-ticket checklist</strong></summary>
 
-For a checkout expiry change, **red** is a failing test that shows a second attendee cannot claim an expired hold. **Green** is implementing the rule so the test passes. **Refactor** is cleaning up the code and rerunning the booking suite. The existing MySQL regression test simulates expiry by moving the hold timestamp into the past.
+A test caught the search API accepting February 29 in a non-leap year. [Red](https://github.com/Shabarivasank007/AI--Powered-event-booking-platform-/commit/75c2137) reproduced the bug. [Green](https://github.com/Shabarivasank007/AI--Powered-event-booking-platform-/commit/00bb956) rejected impossible dates while accepting valid leap days. [Refactor](https://github.com/Shabarivasank007/AI--Powered-event-booking-platform-/commit/b30f86f) moved the validation into a named function and kept the backend suite passing.
 
 For the e-ticket check, book an event and download the PDF from the confirmation screen and again from **My bookings**. Compare the reference, attendee, event time, venue, quantity, and total. Verify that another attendee cannot see the booking and that the download action disappears after cancellation.
 
@@ -82,8 +88,10 @@ Use Node.js 18 or later, Python 3.10 or later, and MySQL 8. Open separate termin
 
 For the three-role demo, set different random values for `ORGANIZER_SIGNUP_CODE` and `ADMIN_SIGNUP_CODE` in `backend/.env` and restart Express. In **Create an account**, select Organizer or Admin and enter the matching setup code along with a new email and a password you choose. Attendee accounts require no setup code. Leave a code blank to disable signup for its role. To add sample events, register `organizer@example.test` and `admin@example.test` with their matching roles, then run [backend/sql/seed.sql](backend/sql/seed.sql) in the demo database.
 
-## How I used AI during development
+## My AI Usage
 
 I used Codex and Perplexity for research, Claude Code for design and test-case analysis, and Codex and Antigravity to organize the project. Claude and OpenCode helped refine the workflows. I used Google AI Studio and Codex to iterate on the interface, and Codex helped write and run automated tests for booking rules and role permissions.
 
-The assessment's original AI chat exports belong in `prompts/`.
+AI helped me compare approaches and get to working prototypes faster. Running the tests gave me a way to check those suggestions against observable behavior. For example, the search API appeared to validate dates until a test showed that JavaScript rolled an impossible date into the next month. I also verified the sign-in and home screens in the running app before capturing them for this README.
+
+The assessment's original AI chat exports belong in [`prompts/`](prompts/).

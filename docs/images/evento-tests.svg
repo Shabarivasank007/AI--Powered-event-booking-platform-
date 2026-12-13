@@ -46,5 +46,5 @@
   <text text-anchor="end" x="994" y="774" font-size="15" fill="#005a78" font-weight="700">1 MySQL test</text>
   <rect x="550" y="793" width="444" height="29" rx="6" fill="#d9f0f6"/><text x="562" y="813" font-size="14" fill="#006684" font-weight="700">•</text><text x="592" y="813" font-size="16" fill="#15334b">Verify approval, seat races, and hold expiry</text>
   <rect x="550" y="828" width="444" height="29" rx="6" fill="#edf8fa"/><text x="562" y="848" font-size="14" fill="#006684" font-weight="700">•</text><text x="592" y="848" font-size="16" fill="#15334b">Check retry, cancellation, search, and Q&amp;A</text>
-  <text x="32" y="929" font-size="17" fill="#005a78" font-weight="700">Last run: 24 passed · 1 MySQL test skipped · E-ticket download has a manual checklist</text>
+  <text x="32" y="929" font-size="17" fill="#005a78" font-weight="700">Last run: 25 passed · MySQL integration included · E-ticket download has a manual checklist</text>
 </svg>
