@@ -37,13 +37,15 @@ export function eventRoutes(app, query, secured, callAI) {
       }
     }
     for (const [key, clause] of [['from', 'starts_at >= ?'], ['until', 'starts_at < ?']]) {
-      if (typeof filters[key] === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(filters[key])
-          && Number.isFinite(Date.parse(filters[key]))) {
-        const midnight = new Date(filters[key] + 'T00:00:00+05:30');
-        if (!Number.isFinite(midnight.getTime())) continue;
-        where.push(clause);
-        params.push(midnight);
+      const value = filters[key];
+      if (value === undefined || value === null || value === '') continue;
+      const date = typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value)
+        ? new Date(value + 'T00:00:00Z') : new Date(NaN);
+      if (!Number.isFinite(date.getTime()) || date.toISOString().slice(0, 10) !== value) {
+        throw problem(400, 'Enter a valid calendar date for the ' + key + ' filter.');
       }
+      where.push(clause);
+      params.push(new Date(value + 'T00:00:00+05:30'));
     }
     for (const [key, clause] of [['min_price_cents', 'price_cents >= ?'], ['max_price_cents', 'price_cents <= ?']]) {
       const price = filters[key];
