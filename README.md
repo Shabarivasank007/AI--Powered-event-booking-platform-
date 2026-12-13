@@ -42,6 +42,14 @@ If a hold expires or the attendee leaves checkout, the seats become available ag
 | --- | --- |
 | ![Evento home screen with the Explore events button](docs/images/evento-home.jpg) | ![Evento sign-in screen with empty email and password fields](docs/images/evento-sign-in.jpg) |
 
+| Explore and event discovery | AI search and event questions |
+| --- | --- |
+| ![Explore dashboard with upcoming events and AI search](docs/images/evento-explore.png) | ![AI search filters and the attendee event questions panel](docs/images/evento-search-and-questions.png) |
+
+| My bookings | Admin user activity |
+| --- | --- |
+| ![Attendee bookings with e-ticket and cancellation actions](docs/images/evento-my-bookings.png) | ![Admin users table with booking and ticket counts](docs/images/evento-admin-users.png) |
+
 ## Testing and verification
 
 ![Evento test inventory. Thirteen booking tests, one HTTP API test, one MySQL integration test, and ten AI service tests.](docs/images/evento-tests.svg)
