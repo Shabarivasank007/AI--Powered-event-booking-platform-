@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 508" role="img" aria-labelledby="title description" font-family="system-ui, Segoe UI, sans-serif">
+  <title id="title">Evento technology and AI tools</title>
+  <desc id="description">The left column lists the technologies that run Evento. The right column lists the AI tools used for research, design, project structure, refinements, UI, and testing.</desc>
+  <rect width="960" height="508" rx="22" fill="#fff7e6"/>
+  <path d="M22 0H938Q960 0 960 22V91H0V22Q0 0 22 0Z" fill="#005774"/>
+  <path d="M0 91H960" stroke="#ffbf53" stroke-width="5"/>
+  <text x="34" y="56" font-size="34" font-weight="750" fill="#fff7e6">Evento<tspan fill="#ffbf53">.</tspan> Tech stack &amp; AI tools</text>
+  <g transform="translate(26 115)">
+    <rect width="431" height="368" rx="15" fill="#fffdfa" stroke="#b6dce7"/>
+    <rect x="11" y="10" width="409" height="42" rx="9" fill="#dff5fb"/>
+    <text x="24" y="38" font-size="21" font-weight="750" fill="#005773">Application stack</text>
+    <text x="24" y="78" font-size="14" font-weight="700" fill="#286078">Frontend</text>
+    <text x="24" y="96" font-size="17" font-weight="650" fill="#15334b">React · Vite · Tailwind CSS</text>
+    <path d="M24 106H407" stroke="#e2edf0"/>
+    <text x="24" y="128" font-size="14" font-weight="700" fill="#286078">Backend API</text>
+    <text x="24" y="146" font-size="17" font-weight="650" fill="#15334b">Node.js · Express</text>
+    <path d="M24 156H407" stroke="#e2edf0"/>
+    <text x="24" y="178" font-size="14" font-weight="700" fill="#286078">Database</text>
+    <text x="24" y="196" font-size="17" font-weight="650" fill="#15334b">MySQL</text>
+    <path d="M24 206H407" stroke="#e2edf0"/>
+    <text x="24" y="228" font-size="14" font-weight="700" fill="#286078">AI service</text>
+    <text x="24" y="246" font-size="17" font-weight="650" fill="#15334b">Python · FastAPI · LangChain</text>
+    <path d="M24 256H407" stroke="#e2edf0"/>
+    <text x="24" y="278" font-size="14" font-weight="700" fill="#286078">AI model</text>
+    <text x="24" y="296" font-size="17" font-weight="650" fill="#15334b">Google Gemini</text>
+    <path d="M24 306H407" stroke="#e2edf0"/>
+    <text x="24" y="328" font-size="14" font-weight="700" fill="#286078">PDF tickets &amp; automated tests</text>
+    <text x="24" y="346" font-size="17" font-weight="650" fill="#15334b">jsPDF · Node.js test runner · Python unittest</text>
+  </g>
+  <g transform="translate(503 115)">
+    <rect width="431" height="368" rx="15" fill="#fffdfa" stroke="#b6dce7"/>
+    <rect x="11" y="10" width="409" height="42" rx="9" fill="#ffcf77"/>
+    <text x="24" y="38" font-size="21" font-weight="750" fill="#18384c">AI tools used to build Evento</text>
+    <text x="24" y="78" font-size="14" font-weight="700" fill="#286078">Research</text>
+    <text x="24" y="96" font-size="17" font-weight="650" fill="#15334b">Codex · Perplexity</text>
+    <path d="M24 106H407" stroke="#e2edf0"/>
+    <text x="24" y="128" font-size="14" font-weight="700" fill="#286078">Design &amp; test-case analysis</text>
+    <text x="24" y="146" font-size="17" font-weight="650" fill="#15334b">Claude Code</text>
+    <path d="M24 156H407" stroke="#e2edf0"/>
+    <text x="24" y="178" font-size="14" font-weight="700" fill="#286078">Project structure</text>
+    <text x="24" y="196" font-size="17" font-weight="650" fill="#15334b">Codex · Antigravity</text>
+    <path d="M24 206H407" stroke="#e2edf0"/>
+    <text x="24" y="228" font-size="14" font-weight="700" fill="#286078">Flow fixes &amp; refinements</text>
+    <text x="24" y="246" font-size="17" font-weight="650" fill="#15334b">Claude · OpenCode</text>
+    <path d="M24 256H407" stroke="#e2edf0"/>
+    <text x="24" y="278" font-size="14" font-weight="700" fill="#286078">UI exploration &amp; iteration</text>
+    <text x="24" y="296" font-size="17" font-weight="650" fill="#15334b">Google AI Studio · Codex</text>
+    <path d="M24 306H407" stroke="#e2edf0"/>
+    <text x="24" y="328" font-size="14" font-weight="700" fill="#286078">Automated testing</text>
+    <text x="24" y="346" font-size="17" font-weight="650" fill="#15334b">Codex</text>
+  </g>
+</svg>

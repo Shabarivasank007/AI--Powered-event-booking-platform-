@@ -55,6 +55,8 @@ If a hold expires or the attendee leaves checkout, the seats become available ag
 
 ## How the app fits together
 
+![Two-column overview of Evento’s application stack and the AI tools used during development.](docs/images/evento-tech-and-ai.svg)
+
 - **[React and Vite](frontend/)** render the three role interfaces, checkout, and downloadable e-ticket.
 - **[Node.js and Express](backend/)** handle sign-in, permissions, approvals, bookings, and requests to the AI service.
 - **[MySQL](backend/sql/schema.sql)** stores accounts, events, seat holds, bookings, and questions.
@@ -73,6 +75,6 @@ For the three-role demo, set different random values for `ORGANIZER_SIGNUP_CODE`
 
 ## How I used AI during development
 
-I used Codex to interpret the assessment, plan the role and booking flows, scaffold the project, implement the first version, and write verification checks. AI accelerated initial implementation and helped surface test cases around inventory and roles. The integration test exercised a real MySQL database in isolation. Live model behavior and the project's own local database connection still need verification.
+I used Codex and Perplexity for research, Claude Code for design and test-case analysis, and Codex and Antigravity to organize the project. Claude and OpenCode helped refine the workflows. I used Google AI Studio and Codex to iterate on the interface, and Codex helped write and run automated tests for booking rules and role permissions.
 
 The assessment's original AI chat exports belong in `prompts/`.
