@@ -9,6 +9,17 @@ function todayInIndia() {
   return [parts.year, parts.month, parts.day].join('-');
 }
 
+function searchDate(value, field) {
+  const format = /^\d{4}-\d{2}-\d{2}$/;
+  if (typeof value === 'string' && format.test(value)) {
+    const date = new Date(value + 'T00:00:00Z');
+    if (Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value) {
+      return new Date(value + 'T00:00:00+05:30');
+    }
+  }
+  throw problem(400, 'Enter a valid calendar date for the ' + field + ' filter.');
+}
+
 function eventFields(body) {
   const values = ['event_code', 'name', 'venue', 'category'].map(key => String(body[key] ?? '').trim());
   const date = new Date(body.starts_at);
@@ -39,13 +50,8 @@ export function eventRoutes(app, query, secured, callAI) {
     for (const [key, clause] of [['from', 'starts_at >= ?'], ['until', 'starts_at < ?']]) {
       const value = filters[key];
       if (value === undefined || value === null || value === '') continue;
-      const date = typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value)
-        ? new Date(value + 'T00:00:00Z') : new Date(NaN);
-      if (!Number.isFinite(date.getTime()) || date.toISOString().slice(0, 10) !== value) {
-        throw problem(400, 'Enter a valid calendar date for the ' + key + ' filter.');
-      }
       where.push(clause);
-      params.push(new Date(value + 'T00:00:00+05:30'));
+      params.push(searchDate(value, key));
     }
     for (const [key, clause] of [['min_price_cents', 'price_cents >= ?'], ['max_price_cents', 'price_cents <= ?']]) {
       const price = filters[key];
