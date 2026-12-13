@@ -64,6 +64,10 @@ test('signup, login, role checks and natural-language search through HTTP', asyn
   assert.equal((await search.json()).events[0].name, 'Jazz Night');
   assert.match(state.search.sql, /status = 'published'/);
   assert.deepEqual(state.search.params, ['music', 499999]);
+  const invalidDate = await get('/events/search?from=2027-02-29', login.token);
+  assert.equal(invalidDate.status, 400, 'A nonexistent calendar date must be rejected');
+  assert.equal((await get('/events/search?from=2028-02-29', login.token)).status, 200);
+  assert.equal(state.search.params[0].toISOString(), '2028-02-28T18:30:00.000Z');
   for (const role of ['organizer', 'admin']) {
     const body = { ...credentials, email: role + '@example.test', role, signupCode: role + '-test-code' };
     const registration = await post('/auth/register', body);
